@@ -243,6 +243,11 @@ type ActionTransactionIndexOutput struct {
 	Vps              *ActionVpsShowOutput              "json:\"vps\""
 }
 
+// ActionTransactionIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionTransactionIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionTransactionIndexResponse struct {
 	Action *ActionTransactionIndex "json:\"-\""
@@ -250,6 +255,8 @@ type ActionTransactionIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		Transactions []*ActionTransactionIndexOutput "json:\"transactions\""
+		// Global output metadata
+		Meta *ActionTransactionIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

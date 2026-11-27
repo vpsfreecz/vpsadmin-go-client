@@ -168,6 +168,11 @@ type ActionOutageEntityIndexOutput struct {
 	Name       string "json:\"name\""
 }
 
+// ActionOutageEntityIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionOutageEntityIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionOutageEntityIndexResponse struct {
 	Action *ActionOutageEntityIndex "json:\"-\""
@@ -175,6 +180,8 @@ type ActionOutageEntityIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		Entities []*ActionOutageEntityIndexOutput "json:\"entities\""
+		// Global output metadata
+		Meta *ActionOutageEntityIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

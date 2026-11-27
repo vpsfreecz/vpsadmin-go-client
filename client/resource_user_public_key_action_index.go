@@ -171,6 +171,11 @@ type ActionUserPublicKeyIndexOutput struct {
 	UpdatedAt   string "json:\"updated_at\""
 }
 
+// ActionUserPublicKeyIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionUserPublicKeyIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionUserPublicKeyIndexResponse struct {
 	Action *ActionUserPublicKeyIndex "json:\"-\""
@@ -178,6 +183,8 @@ type ActionUserPublicKeyIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		PublicKeys []*ActionUserPublicKeyIndexOutput "json:\"public_keys\""
+		// Global output metadata
+		Meta *ActionUserPublicKeyIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

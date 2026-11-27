@@ -258,6 +258,11 @@ type ActionNodeKernelModuleIndexOutput struct {
 	SourceRevision     string                              "json:\"source_revision\""
 }
 
+// ActionNodeKernelModuleIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionNodeKernelModuleIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionNodeKernelModuleIndexResponse struct {
 	Action *ActionNodeKernelModuleIndex "json:\"-\""
@@ -265,6 +270,8 @@ type ActionNodeKernelModuleIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		NodeKernelModules []*ActionNodeKernelModuleIndexOutput "json:\"node_kernel_modules\""
+		// Global output metadata
+		Meta *ActionNodeKernelModuleIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

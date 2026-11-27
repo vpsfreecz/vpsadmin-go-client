@@ -174,6 +174,11 @@ type ActionVpsMountIndexOutput struct {
 	Vps              *ActionVpsShowOutput              "json:\"vps\""
 }
 
+// ActionVpsMountIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionVpsMountIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionVpsMountIndexResponse struct {
 	Action *ActionVpsMountIndex "json:\"-\""
@@ -181,6 +186,8 @@ type ActionVpsMountIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		Mounts []*ActionVpsMountIndexOutput "json:\"mounts\""
+		// Global output metadata
+		Meta *ActionVpsMountIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

@@ -402,6 +402,11 @@ type ActionIpAddressIndexOutput struct {
 	User               *ActionUserShowOutput             "json:\"user\""
 }
 
+// ActionIpAddressIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionIpAddressIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionIpAddressIndexResponse struct {
 	Action *ActionIpAddressIndex "json:\"-\""
@@ -409,6 +414,8 @@ type ActionIpAddressIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		IpAddresses []*ActionIpAddressIndexOutput "json:\"ip_addresses\""
+		// Global output metadata
+		Meta *ActionIpAddressIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

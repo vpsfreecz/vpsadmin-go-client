@@ -228,6 +228,11 @@ type ActionPasswordChangeLogIndexOutput struct {
 	UserSessionOwnedByUser bool                         "json:\"user_session_owned_by_user\""
 }
 
+// ActionPasswordChangeLogIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionPasswordChangeLogIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionPasswordChangeLogIndexResponse struct {
 	Action *ActionPasswordChangeLogIndex "json:\"-\""
@@ -235,6 +240,8 @@ type ActionPasswordChangeLogIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		PasswordChangeLogs []*ActionPasswordChangeLogIndexOutput "json:\"password_change_logs\""
+		// Global output metadata
+		Meta *ActionPasswordChangeLogIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

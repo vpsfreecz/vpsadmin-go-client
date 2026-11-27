@@ -249,6 +249,11 @@ type ActionDnsRecordLogIndexOutput struct {
 	User             *ActionUserShowOutput             "json:\"user\""
 }
 
+// ActionDnsRecordLogIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionDnsRecordLogIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionDnsRecordLogIndexResponse struct {
 	Action *ActionDnsRecordLogIndex "json:\"-\""
@@ -256,6 +261,8 @@ type ActionDnsRecordLogIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		DnsRecordLogs []*ActionDnsRecordLogIndexOutput "json:\"dns_record_logs\""
+		// Global output metadata
+		Meta *ActionDnsRecordLogIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

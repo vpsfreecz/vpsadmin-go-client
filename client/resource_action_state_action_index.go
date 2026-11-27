@@ -170,6 +170,11 @@ type ActionActionStateIndexOutput struct {
 	UpdatedAt string "json:\"updated_at\""
 }
 
+// ActionActionStateIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionActionStateIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionActionStateIndexResponse struct {
 	Action *ActionActionStateIndex "json:\"-\""
@@ -177,6 +182,8 @@ type ActionActionStateIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		ActionStates []*ActionActionStateIndexOutput "json:\"action_states\""
+		// Global output metadata
+		Meta *ActionActionStateIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

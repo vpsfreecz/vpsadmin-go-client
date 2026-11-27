@@ -232,6 +232,11 @@ type ActionObjectHistoryIndexOutput struct {
 	UserSession *ActionUserSessionShowOutput "json:\"user_session\""
 }
 
+// ActionObjectHistoryIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionObjectHistoryIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionObjectHistoryIndexResponse struct {
 	Action *ActionObjectHistoryIndex "json:\"-\""
@@ -239,6 +244,8 @@ type ActionObjectHistoryIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		ObjectHistories []*ActionObjectHistoryIndexOutput "json:\"object_histories\""
+		// Global output metadata
+		Meta *ActionObjectHistoryIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

@@ -263,6 +263,11 @@ type ActionMonitoredEventIndexOutput struct {
 	User       *ActionUserShowOutput "json:\"user\""
 }
 
+// ActionMonitoredEventIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionMonitoredEventIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionMonitoredEventIndexResponse struct {
 	Action *ActionMonitoredEventIndex "json:\"-\""
@@ -270,6 +275,8 @@ type ActionMonitoredEventIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		MonitoredEvents []*ActionMonitoredEventIndexOutput "json:\"monitored_events\""
+		// Global output metadata
+		Meta *ActionMonitoredEventIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

@@ -176,6 +176,11 @@ type ActionMailLogIndexOutput struct {
 	User         *ActionUserShowOutput         "json:\"user\""
 }
 
+// ActionMailLogIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionMailLogIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionMailLogIndexResponse struct {
 	Action *ActionMailLogIndex "json:\"-\""
@@ -183,6 +188,8 @@ type ActionMailLogIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		MailLogs []*ActionMailLogIndexOutput "json:\"mail_logs\""
+		// Global output metadata
+		Meta *ActionMailLogIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

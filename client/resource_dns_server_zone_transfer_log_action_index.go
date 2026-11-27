@@ -252,6 +252,11 @@ type ActionDnsServerZoneTransferLogIndexOutput struct {
 	UpdatedAt     string                         "json:\"updated_at\""
 }
 
+// ActionDnsServerZoneTransferLogIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionDnsServerZoneTransferLogIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionDnsServerZoneTransferLogIndexResponse struct {
 	Action *ActionDnsServerZoneTransferLogIndex "json:\"-\""
@@ -259,6 +264,8 @@ type ActionDnsServerZoneTransferLogIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		DnsServerZoneTransferLogs []*ActionDnsServerZoneTransferLogIndexOutput "json:\"dns_server_zone_transfer_logs\""
+		// Global output metadata
+		Meta *ActionDnsServerZoneTransferLogIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

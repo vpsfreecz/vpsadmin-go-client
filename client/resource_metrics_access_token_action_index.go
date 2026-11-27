@@ -181,6 +181,11 @@ type ActionMetricsAccessTokenIndexOutput struct {
 	User         *ActionUserShowOutput "json:\"user\""
 }
 
+// ActionMetricsAccessTokenIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionMetricsAccessTokenIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionMetricsAccessTokenIndexResponse struct {
 	Action *ActionMetricsAccessTokenIndex "json:\"-\""
@@ -188,6 +193,8 @@ type ActionMetricsAccessTokenIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		MetricsAccessTokens []*ActionMetricsAccessTokenIndexOutput "json:\"metrics_access_tokens\""
+		// Global output metadata
+		Meta *ActionMetricsAccessTokenIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

@@ -231,6 +231,11 @@ type ActionNodeCgroupStateIndexOutput struct {
 	Node            *ActionNodeShowOutput "json:\"node\""
 }
 
+// ActionNodeCgroupStateIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionNodeCgroupStateIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionNodeCgroupStateIndexResponse struct {
 	Action *ActionNodeCgroupStateIndex "json:\"-\""
@@ -238,6 +243,8 @@ type ActionNodeCgroupStateIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		NodeCgroupStates []*ActionNodeCgroupStateIndexOutput "json:\"node_cgroup_states\""
+		// Global output metadata
+		Meta *ActionNodeCgroupStateIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

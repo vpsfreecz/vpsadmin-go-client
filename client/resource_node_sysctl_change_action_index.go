@@ -252,6 +252,11 @@ type ActionNodeSysctlChangeIndexOutput struct {
 	SourceRevision        string                              "json:\"source_revision\""
 }
 
+// ActionNodeSysctlChangeIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionNodeSysctlChangeIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionNodeSysctlChangeIndexResponse struct {
 	Action *ActionNodeSysctlChangeIndex "json:\"-\""
@@ -259,6 +264,8 @@ type ActionNodeSysctlChangeIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		NodeSysctlChanges []*ActionNodeSysctlChangeIndexOutput "json:\"node_sysctl_changes\""
+		// Global output metadata
+		Meta *ActionNodeSysctlChangeIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

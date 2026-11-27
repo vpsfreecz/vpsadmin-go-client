@@ -255,6 +255,11 @@ type ActionUserRequestChangeIndexOutput struct {
 	User          *ActionUserShowOutput "json:\"user\""
 }
 
+// ActionUserRequestChangeIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionUserRequestChangeIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionUserRequestChangeIndexResponse struct {
 	Action *ActionUserRequestChangeIndex "json:\"-\""
@@ -262,6 +267,8 @@ type ActionUserRequestChangeIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		Changes []*ActionUserRequestChangeIndexOutput "json:\"changes\""
+		// Global output metadata
+		Meta *ActionUserRequestChangeIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

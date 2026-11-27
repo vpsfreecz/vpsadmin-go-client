@@ -190,6 +190,11 @@ type ActionExportIndexOutput struct {
 	User           *ActionUserShowOutput            "json:\"user\""
 }
 
+// ActionExportIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionExportIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionExportIndexResponse struct {
 	Action *ActionExportIndex "json:\"-\""
@@ -197,6 +202,8 @@ type ActionExportIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		Exports []*ActionExportIndexOutput "json:\"exports\""
+		// Global output metadata
+		Meta *ActionExportIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

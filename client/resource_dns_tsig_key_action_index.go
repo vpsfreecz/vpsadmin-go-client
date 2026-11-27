@@ -212,6 +212,11 @@ type ActionDnsTsigKeyIndexOutput struct {
 	User      *ActionUserShowOutput "json:\"user\""
 }
 
+// ActionDnsTsigKeyIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionDnsTsigKeyIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionDnsTsigKeyIndexResponse struct {
 	Action *ActionDnsTsigKeyIndex "json:\"-\""
@@ -219,6 +224,8 @@ type ActionDnsTsigKeyIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		DnsTsigKeys []*ActionDnsTsigKeyIndexOutput "json:\"dns_tsig_keys\""
+		// Global output metadata
+		Meta *ActionDnsTsigKeyIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

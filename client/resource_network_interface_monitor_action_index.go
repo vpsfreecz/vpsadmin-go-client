@@ -261,6 +261,11 @@ type ActionNetworkInterfaceMonitorIndexOutput struct {
 	UpdatedAt        string                            "json:\"updated_at\""
 }
 
+// ActionNetworkInterfaceMonitorIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionNetworkInterfaceMonitorIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionNetworkInterfaceMonitorIndexResponse struct {
 	Action *ActionNetworkInterfaceMonitorIndex "json:\"-\""
@@ -268,6 +273,8 @@ type ActionNetworkInterfaceMonitorIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		NetworkInterfaceMonitors []*ActionNetworkInterfaceMonitorIndexOutput "json:\"network_interface_monitors\""
+		// Global output metadata
+		Meta *ActionNetworkInterfaceMonitorIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

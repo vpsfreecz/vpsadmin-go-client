@@ -183,6 +183,11 @@ type ActionIpReleaseCampaignIndexOutput struct {
 	TotalIpCount     int64                 "json:\"total_ip_count\""
 }
 
+// ActionIpReleaseCampaignIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionIpReleaseCampaignIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionIpReleaseCampaignIndexResponse struct {
 	Action *ActionIpReleaseCampaignIndex "json:\"-\""
@@ -190,6 +195,8 @@ type ActionIpReleaseCampaignIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		IpReleaseCampaigns []*ActionIpReleaseCampaignIndexOutput "json:\"ip_release_campaigns\""
+		// Global output metadata
+		Meta *ActionIpReleaseCampaignIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

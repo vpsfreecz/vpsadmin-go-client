@@ -167,6 +167,11 @@ type ActionVpsFeatureIndexOutput struct {
 	Name    string "json:\"name\""
 }
 
+// ActionVpsFeatureIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionVpsFeatureIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionVpsFeatureIndexResponse struct {
 	Action *ActionVpsFeatureIndex "json:\"-\""
@@ -174,6 +179,8 @@ type ActionVpsFeatureIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		Features []*ActionVpsFeatureIndexOutput "json:\"features\""
+		// Global output metadata
+		Meta *ActionVpsFeatureIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

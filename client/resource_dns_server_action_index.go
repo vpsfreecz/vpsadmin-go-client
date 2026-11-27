@@ -170,6 +170,11 @@ type ActionDnsServerIndexOutput struct {
 	UserDnsZoneType    string                "json:\"user_dns_zone_type\""
 }
 
+// ActionDnsServerIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionDnsServerIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionDnsServerIndexResponse struct {
 	Action *ActionDnsServerIndex "json:\"-\""
@@ -177,6 +182,8 @@ type ActionDnsServerIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		DnsServers []*ActionDnsServerIndexOutput "json:\"dns_servers\""
+		// Global output metadata
+		Meta *ActionDnsServerIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

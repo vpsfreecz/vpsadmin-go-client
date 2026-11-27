@@ -197,6 +197,11 @@ type ActionSecurityAdvisoryNodeStatusIndexOutput struct {
 	VulnerableUntil  string                            "json:\"vulnerable_until\""
 }
 
+// ActionSecurityAdvisoryNodeStatusIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionSecurityAdvisoryNodeStatusIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionSecurityAdvisoryNodeStatusIndexResponse struct {
 	Action *ActionSecurityAdvisoryNodeStatusIndex "json:\"-\""
@@ -204,6 +209,8 @@ type ActionSecurityAdvisoryNodeStatusIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		NodeStatuses []*ActionSecurityAdvisoryNodeStatusIndexOutput "json:\"node_statuses\""
+		// Global output metadata
+		Meta *ActionSecurityAdvisoryNodeStatusIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

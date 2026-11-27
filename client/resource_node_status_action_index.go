@@ -216,6 +216,11 @@ type ActionNodeStatusIndexOutput struct {
 	Version       string  "json:\"version\""
 }
 
+// ActionNodeStatusIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionNodeStatusIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionNodeStatusIndexResponse struct {
 	Action *ActionNodeStatusIndex "json:\"-\""
@@ -223,6 +228,8 @@ type ActionNodeStatusIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		Statuses []*ActionNodeStatusIndexOutput "json:\"statuses\""
+		// Global output metadata
+		Meta *ActionNodeStatusIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

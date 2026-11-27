@@ -173,6 +173,11 @@ type ActionUserKnownDeviceIndexOutput struct {
 	UserAgent                string "json:\"user_agent\""
 }
 
+// ActionUserKnownDeviceIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionUserKnownDeviceIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionUserKnownDeviceIndexResponse struct {
 	Action *ActionUserKnownDeviceIndex "json:\"-\""
@@ -180,6 +185,8 @@ type ActionUserKnownDeviceIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		KnownDevices []*ActionUserKnownDeviceIndexOutput "json:\"known_devices\""
+		// Global output metadata
+		Meta *ActionUserKnownDeviceIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

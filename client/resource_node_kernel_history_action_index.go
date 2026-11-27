@@ -201,6 +201,11 @@ type ActionNodeKernelHistoryIndexOutput struct {
 	Source          string "json:\"source\""
 }
 
+// ActionNodeKernelHistoryIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionNodeKernelHistoryIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionNodeKernelHistoryIndexResponse struct {
 	Action *ActionNodeKernelHistoryIndex "json:\"-\""
@@ -208,6 +213,8 @@ type ActionNodeKernelHistoryIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		KernelHistories []*ActionNodeKernelHistoryIndexOutput "json:\"kernel_histories\""
+		// Global output metadata
+		Meta *ActionNodeKernelHistoryIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

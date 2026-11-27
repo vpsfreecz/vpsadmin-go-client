@@ -382,6 +382,11 @@ type ActionIpAddressAssignmentIndexOutput struct {
 	Vps               *ActionVpsShowOutput              "json:\"vps\""
 }
 
+// ActionIpAddressAssignmentIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionIpAddressAssignmentIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionIpAddressAssignmentIndexResponse struct {
 	Action *ActionIpAddressAssignmentIndex "json:\"-\""
@@ -389,6 +394,8 @@ type ActionIpAddressAssignmentIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		IpAddressAssignments []*ActionIpAddressAssignmentIndexOutput "json:\"ip_address_assignments\""
+		// Global output metadata
+		Meta *ActionIpAddressAssignmentIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

@@ -272,6 +272,11 @@ type ActionNodeEbpfProgramObjectIndexOutput struct {
 	SourceRevision     string                              "json:\"source_revision\""
 }
 
+// ActionNodeEbpfProgramObjectIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionNodeEbpfProgramObjectIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionNodeEbpfProgramObjectIndexResponse struct {
 	Action *ActionNodeEbpfProgramObjectIndex "json:\"-\""
@@ -279,6 +284,8 @@ type ActionNodeEbpfProgramObjectIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		NodeEbpfProgramObjects []*ActionNodeEbpfProgramObjectIndexOutput "json:\"node_ebpf_program_objects\""
+		// Global output metadata
+		Meta *ActionNodeEbpfProgramObjectIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

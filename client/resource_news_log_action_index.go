@@ -180,6 +180,11 @@ type ActionNewsLogIndexOutput struct {
 	UpdatedAt   string "json:\"updated_at\""
 }
 
+// ActionNewsLogIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionNewsLogIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionNewsLogIndexResponse struct {
 	Action *ActionNewsLogIndex "json:\"-\""
@@ -187,6 +192,8 @@ type ActionNewsLogIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		NewsLogs []*ActionNewsLogIndexOutput "json:\"news_logs\""
+		// Global output metadata
+		Meta *ActionNewsLogIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

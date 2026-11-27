@@ -169,6 +169,11 @@ type ActionClusterResourceIndexOutput struct {
 	Stepsize      int64  "json:\"stepsize\""
 }
 
+// ActionClusterResourceIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionClusterResourceIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionClusterResourceIndexResponse struct {
 	Action *ActionClusterResourceIndex "json:\"-\""
@@ -176,6 +181,8 @@ type ActionClusterResourceIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		ClusterResources []*ActionClusterResourceIndexOutput "json:\"cluster_resources\""
+		// Global output metadata
+		Meta *ActionClusterResourceIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

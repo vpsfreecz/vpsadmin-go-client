@@ -231,6 +231,11 @@ type ActionNetworkIndexOutput struct {
 	Used             int64                     "json:\"used\""
 }
 
+// ActionNetworkIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionNetworkIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionNetworkIndexResponse struct {
 	Action *ActionNetworkIndex "json:\"-\""
@@ -238,6 +243,8 @@ type ActionNetworkIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		Networks []*ActionNetworkIndexOutput "json:\"networks\""
+		// Global output metadata
+		Meta *ActionNetworkIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

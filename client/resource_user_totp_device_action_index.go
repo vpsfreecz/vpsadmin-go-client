@@ -197,6 +197,11 @@ type ActionUserTotpDeviceIndexOutput struct {
 	UseCount  int64  "json:\"use_count\""
 }
 
+// ActionUserTotpDeviceIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionUserTotpDeviceIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionUserTotpDeviceIndexResponse struct {
 	Action *ActionUserTotpDeviceIndex "json:\"-\""
@@ -204,6 +209,8 @@ type ActionUserTotpDeviceIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		TotpDevices []*ActionUserTotpDeviceIndexOutput "json:\"totp_devices\""
+		// Global output metadata
+		Meta *ActionUserTotpDeviceIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

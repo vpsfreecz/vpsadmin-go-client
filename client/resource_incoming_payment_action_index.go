@@ -190,6 +190,11 @@ type ActionIncomingPaymentIndexOutput struct {
 	Vs              string "json:\"vs\""
 }
 
+// ActionIncomingPaymentIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionIncomingPaymentIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionIncomingPaymentIndexResponse struct {
 	Action *ActionIncomingPaymentIndex "json:\"-\""
@@ -197,6 +202,8 @@ type ActionIncomingPaymentIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		IncomingPayments []*ActionIncomingPaymentIndexOutput "json:\"incoming_payments\""
+		// Global output metadata
+		Meta *ActionIncomingPaymentIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

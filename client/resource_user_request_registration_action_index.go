@@ -296,6 +296,11 @@ type ActionUserRequestRegistrationIndexOutput struct {
 	YearOfBirth            int64                       "json:\"year_of_birth\""
 }
 
+// ActionUserRequestRegistrationIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionUserRequestRegistrationIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionUserRequestRegistrationIndexResponse struct {
 	Action *ActionUserRequestRegistrationIndex "json:\"-\""
@@ -303,6 +308,8 @@ type ActionUserRequestRegistrationIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		Registrations []*ActionUserRequestRegistrationIndexOutput "json:\"registrations\""
+		// Global output metadata
+		Meta *ActionUserRequestRegistrationIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

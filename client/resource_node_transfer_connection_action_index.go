@@ -194,6 +194,11 @@ type ActionNodeTransferConnectionIndexOutput struct {
 	UpdatedAt   string                "json:\"updated_at\""
 }
 
+// ActionNodeTransferConnectionIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionNodeTransferConnectionIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionNodeTransferConnectionIndexResponse struct {
 	Action *ActionNodeTransferConnectionIndex "json:\"-\""
@@ -201,6 +206,8 @@ type ActionNodeTransferConnectionIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		NodeTransferConnections []*ActionNodeTransferConnectionIndexOutput "json:\"node_transfer_connections\""
+		// Global output metadata
+		Meta *ActionNodeTransferConnectionIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

@@ -169,6 +169,11 @@ type ActionExportHostIndexOutput struct {
 	Sync         bool                       "json:\"sync\""
 }
 
+// ActionExportHostIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionExportHostIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionExportHostIndexResponse struct {
 	Action *ActionExportHostIndex "json:\"-\""
@@ -176,6 +181,8 @@ type ActionExportHostIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		Hosts []*ActionExportHostIndexOutput "json:\"hosts\""
+		// Global output metadata
+		Meta *ActionExportHostIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

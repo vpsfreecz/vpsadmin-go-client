@@ -192,6 +192,11 @@ type ActionMonitoredEventLogIndexOutput struct {
 	Passed    bool   "json:\"passed\""
 }
 
+// ActionMonitoredEventLogIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionMonitoredEventLogIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionMonitoredEventLogIndexResponse struct {
 	Action *ActionMonitoredEventLogIndex "json:\"-\""
@@ -199,6 +204,8 @@ type ActionMonitoredEventLogIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		Logs []*ActionMonitoredEventLogIndexOutput "json:\"logs\""
+		// Global output metadata
+		Meta *ActionMonitoredEventLogIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

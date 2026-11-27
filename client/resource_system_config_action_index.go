@@ -181,6 +181,11 @@ type ActionSystemConfigIndexOutput struct {
 	ValueNullable bool   "json:\"value_nullable\""
 }
 
+// ActionSystemConfigIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionSystemConfigIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionSystemConfigIndexResponse struct {
 	Action *ActionSystemConfigIndex "json:\"-\""
@@ -188,6 +193,8 @@ type ActionSystemConfigIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		SystemConfigs []*ActionSystemConfigIndexOutput "json:\"system_configs\""
+		// Global output metadata
+		Meta *ActionSystemConfigIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

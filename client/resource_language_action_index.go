@@ -163,6 +163,11 @@ type ActionLanguageIndexOutput struct {
 	Label string "json:\"label\""
 }
 
+// ActionLanguageIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionLanguageIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionLanguageIndexResponse struct {
 	Action *ActionLanguageIndex "json:\"-\""
@@ -170,6 +175,8 @@ type ActionLanguageIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		Languages []*ActionLanguageIndexOutput "json:\"languages\""
+		// Global output metadata
+		Meta *ActionLanguageIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

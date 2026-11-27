@@ -302,6 +302,16 @@ type ActionIncidentPolicyExposureIndexOutput struct {
 	WarningRemaining        int64                 "json:\"warning_remaining\""
 }
 
+// ActionIncidentPolicyExposureIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionIncidentPolicyExposureIndexMetaGlobalOutput struct {
+	AsOf       string "json:\"as_of\""
+	Limit      int64  "json:\"limit\""
+	NextOffset int64  "json:\"next_offset\""
+	Offset     int64  "json:\"offset\""
+	ReadAt     string "json:\"read_at\""
+	TotalCount int64  "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionIncidentPolicyExposureIndexResponse struct {
 	Action *ActionIncidentPolicyExposureIndex "json:\"-\""
@@ -309,6 +319,8 @@ type ActionIncidentPolicyExposureIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		IncidentPolicyExposures []*ActionIncidentPolicyExposureIndexOutput "json:\"incident_policy_exposures\""
+		// Global output metadata
+		Meta *ActionIncidentPolicyExposureIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

@@ -258,6 +258,11 @@ type ActionOsTemplateIndexOutput struct {
 	Version           string                    "json:\"version\""
 }
 
+// ActionOsTemplateIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionOsTemplateIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionOsTemplateIndexResponse struct {
 	Action *ActionOsTemplateIndex "json:\"-\""
@@ -265,6 +270,8 @@ type ActionOsTemplateIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		OsTemplates []*ActionOsTemplateIndexOutput "json:\"os_templates\""
+		// Global output metadata
+		Meta *ActionOsTemplateIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

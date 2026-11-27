@@ -207,6 +207,11 @@ type ActionNetworkInterfaceIndexOutput struct {
 	Vps    *ActionVpsShowOutput "json:\"vps\""
 }
 
+// ActionNetworkInterfaceIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionNetworkInterfaceIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionNetworkInterfaceIndexResponse struct {
 	Action *ActionNetworkInterfaceIndex "json:\"-\""
@@ -214,6 +219,8 @@ type ActionNetworkInterfaceIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		NetworkInterfaces []*ActionNetworkInterfaceIndexOutput "json:\"network_interfaces\""
+		// Global output metadata
+		Meta *ActionNetworkInterfaceIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

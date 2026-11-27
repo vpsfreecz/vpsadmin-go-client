@@ -203,6 +203,11 @@ type ActionNodeKernelEvidenceIndexOutput struct {
 	SnapshotRevision      string                "json:\"snapshot_revision\""
 }
 
+// ActionNodeKernelEvidenceIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionNodeKernelEvidenceIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionNodeKernelEvidenceIndexResponse struct {
 	Action *ActionNodeKernelEvidenceIndex "json:\"-\""
@@ -210,6 +215,8 @@ type ActionNodeKernelEvidenceIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		NodeKernelEvidences []*ActionNodeKernelEvidenceIndexOutput "json:\"node_kernel_evidences\""
+		// Global output metadata
+		Meta *ActionNodeKernelEvidenceIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

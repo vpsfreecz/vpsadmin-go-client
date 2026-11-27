@@ -164,6 +164,11 @@ type ActionComponentIndexOutput struct {
 	Name        string "json:\"name\""
 }
 
+// ActionComponentIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionComponentIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionComponentIndexResponse struct {
 	Action *ActionComponentIndex "json:\"-\""
@@ -171,6 +176,8 @@ type ActionComponentIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		Components []*ActionComponentIndexOutput "json:\"components\""
+		// Global output metadata
+		Meta *ActionComponentIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

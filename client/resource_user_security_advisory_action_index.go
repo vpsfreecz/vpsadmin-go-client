@@ -190,6 +190,11 @@ type ActionUserSecurityAdvisoryIndexOutput struct {
 	VpsCount         int64                             "json:\"vps_count\""
 }
 
+// ActionUserSecurityAdvisoryIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionUserSecurityAdvisoryIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionUserSecurityAdvisoryIndexResponse struct {
 	Action *ActionUserSecurityAdvisoryIndex "json:\"-\""
@@ -197,6 +202,8 @@ type ActionUserSecurityAdvisoryIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		UserSecurityAdvisories []*ActionUserSecurityAdvisoryIndexOutput "json:\"user_security_advisories\""
+		// Global output metadata
+		Meta *ActionUserSecurityAdvisoryIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

@@ -241,6 +241,11 @@ type ActionUserClusterResourcePackageIndexOutput struct {
 	User                   *ActionUserShowOutput                   "json:\"user\""
 }
 
+// ActionUserClusterResourcePackageIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionUserClusterResourcePackageIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionUserClusterResourcePackageIndexResponse struct {
 	Action *ActionUserClusterResourcePackageIndex "json:\"-\""
@@ -248,6 +253,8 @@ type ActionUserClusterResourcePackageIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		UserClusterResourcePackages []*ActionUserClusterResourcePackageIndexOutput "json:\"user_cluster_resource_packages\""
+		// Global output metadata
+		Meta *ActionUserClusterResourcePackageIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

@@ -183,6 +183,11 @@ type ActionUserWebauthnCredentialIndexOutput struct {
 	UseCount  int64  "json:\"use_count\""
 }
 
+// ActionUserWebauthnCredentialIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionUserWebauthnCredentialIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionUserWebauthnCredentialIndexResponse struct {
 	Action *ActionUserWebauthnCredentialIndex "json:\"-\""
@@ -190,6 +195,8 @@ type ActionUserWebauthnCredentialIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		WebauthnCredentials []*ActionUserWebauthnCredentialIndexOutput "json:\"webauthn_credentials\""
+		// Global output metadata
+		Meta *ActionUserWebauthnCredentialIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

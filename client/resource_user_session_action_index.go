@@ -309,6 +309,11 @@ type ActionUserSessionIndexOutput struct {
 	UserAgent     string                "json:\"user_agent\""
 }
 
+// ActionUserSessionIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionUserSessionIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionUserSessionIndexResponse struct {
 	Action *ActionUserSessionIndex "json:\"-\""
@@ -316,6 +321,8 @@ type ActionUserSessionIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		UserSessions []*ActionUserSessionIndexOutput "json:\"user_sessions\""
+		// Global output metadata
+		Meta *ActionUserSessionIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

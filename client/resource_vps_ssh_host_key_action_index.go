@@ -182,6 +182,11 @@ type ActionVpsSshHostKeyIndexOutput struct {
 	UpdatedAt   string "json:\"updated_at\""
 }
 
+// ActionVpsSshHostKeyIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionVpsSshHostKeyIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionVpsSshHostKeyIndexResponse struct {
 	Action *ActionVpsSshHostKeyIndex "json:\"-\""
@@ -189,6 +194,8 @@ type ActionVpsSshHostKeyIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		SshHostKeys []*ActionVpsSshHostKeyIndexOutput "json:\"ssh_host_keys\""
+		// Global output metadata
+		Meta *ActionVpsSshHostKeyIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

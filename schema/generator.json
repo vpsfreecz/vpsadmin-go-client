@@ -1,7 +1,7 @@
 {
   "api_source": {
     "repository": "git@github.com:vpsfreecz/vpsadmin.git",
-    "revision": "5725a0996fb60767511bfc86482acefdec9eb9d9"
+    "revision": "dcdc325d1b6b11aa2f3b90eee6fbc2866bf147b9"
   },
   "command": [
     "bundle",
@@ -34,12 +34,12 @@
     "lock": "schema/tooling.Gemfile.lock",
     "lock_sha256": "dd5db5ca44bb69ca2ae0244515103146f17b7621f12ca34c3dec6950f4455aaf",
     "provenance": "schema/provenance.json",
-    "provenance_sha256": "2dc3ebd685f416b8099cd23fe4c9f14ea6c0342a2eed117323988f34268a1e76"
+    "provenance_sha256": "e9d86823719505eb2a4d4d1bdb502ce656932280b68b3be4362a0dde89da875d"
   },
   "format": 1,
   "generator": {
     "repository": "git@github.com:vpsfreecz/haveapi.git",
-    "revision": "1ef9b204ba45bb261d3334be5c555cc1856b713b",
+    "revision": "3e16fdb3166ebf2b95c4a4acd91fa7752e874c5d",
     "source_files_sha256": {
       ".ruby-version": "33bdaf9e2d6bcbde2e4e613e865e403f8fe21fc621078d34c30b0bdc7f68d903",
       "VERSION": "76c46a6bd29921677707362fa740e3f171f82a3091d69cc97cd8c7dccdcc1d10",
@@ -72,7 +72,7 @@
       "clients/go/lib/haveapi/go_client/resource.rb": "c6a43033c9aec2e964d080996dd148f12b7db0c61ddb3eaa1c7e700022d6f6d8",
       "clients/go/lib/haveapi/go_client/utils.rb": "528edc30ef86810f4b596531af4fede333e87f81b7065f83ca08a9c604b11280",
       "clients/go/lib/haveapi/go_client/version.rb": "21055617ef1c52b2daa66c2e427483afdf37bb30d8e97707eeff4dcb1c34af73",
-      "clients/go/template/action.go.erb": "13f4e430f49b105d75ccf7637c1f0f3b19c244143057eb3147bda8ab630cdc2b",
+      "clients/go/template/action.go.erb": "5d8ff11cdafb20366e604107a3b486edbce5fbeff37a10b8d7b369d7c13a80e1",
       "clients/go/template/authentication.go.erb": "956e5acff6adf0bd94caa100b153b8f500a10567cf1e18f0f29936aceb216e54",
       "clients/go/template/authentication/basic.go.erb": "d348ef19cba6704bac5e1bb7429ca6c304f5d52ab2c9d8b9c3213b66bc98d2d6",
       "clients/go/template/authentication/oauth2.go.erb": "8ee879cefc409462c6c4f2404e56bed8b2af5fa4029f2ec27d53c3c4e946c7a6",
@@ -141,13 +141,10 @@
   },
   "output": {
     "added_files": [
-      "resource_dataset_action_disable_backups.go",
-      "resource_incident_policy_evaluation.go",
-      "resource_incident_policy_evaluation_action_index.go",
-      "resource_incident_policy_exposure.go",
-      "resource_incident_policy_exposure_action_index.go"
+      "resource_dataset_action_preview_snapshot_removal.go",
+      "resource_dataset_action_remove_snapshots.go"
     ],
-    "generated_file_count": 698,
+    "generated_file_count": 700,
     "preserved_go_mod_sha256": "b6512dde7aae8cef8a81d4e3630db5194e851338c0abf2acb7b2f016b7173e2a",
     "preserved_module_metadata": "go.mod",
     "removed_files": [],
@@ -155,14 +152,14 @@
   },
   "projection": {
     "effective": "schema/api-7.0.json",
-    "effective_sha256": "a6565d287a33c834b8f46abc292f831eef5aa6086d47bd04d5bb1238fea4e1a2",
+    "effective_sha256": "13ab25517f681b69875349cd0c54dd855846978839ed564b3c7cffc83dbb9ec3",
     "field": "description.authentication.oauth2.revoke_url",
     "helper": "tools/prepare-schema",
     "helper_sha256": "92a56fbc9056bda008b6e7c7c47c3f6b95f15e665f6158a593f1c93811f0e019",
     "new": "https://auth.vpsfree.cz/_auth/oauth2/revoke",
     "old": "http://api.test/_auth/oauth2/revoke",
     "source": "schema/source-api-7.0.json",
-    "source_sha256": "7088ef00b82964437746ad3e46b3ca78da515b8fde18cae46f1c275ef68f9bf9"
+    "source_sha256": "b393e7da94ded6de77ae5e7fa17a5229c322950de4f36098cf14a04e5f478309"
   },
   "toolchain": {
     "bundler": "4.0.23",

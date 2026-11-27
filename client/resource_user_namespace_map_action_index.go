@@ -189,6 +189,11 @@ type ActionUserNamespaceMapIndexOutput struct {
 	UserNamespace *ActionUserNamespaceShowOutput "json:\"user_namespace\""
 }
 
+// ActionUserNamespaceMapIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionUserNamespaceMapIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionUserNamespaceMapIndexResponse struct {
 	Action *ActionUserNamespaceMapIndex "json:\"-\""
@@ -196,6 +201,8 @@ type ActionUserNamespaceMapIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		UserNamespaceMaps []*ActionUserNamespaceMapIndexOutput "json:\"user_namespace_maps\""
+		// Global output metadata
+		Meta *ActionUserNamespaceMapIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

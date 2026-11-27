@@ -168,6 +168,11 @@ type ActionEnvironmentDatasetPlanIndexOutput struct {
 	UserRemove  bool                         "json:\"user_remove\""
 }
 
+// ActionEnvironmentDatasetPlanIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionEnvironmentDatasetPlanIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionEnvironmentDatasetPlanIndexResponse struct {
 	Action *ActionEnvironmentDatasetPlanIndex "json:\"-\""
@@ -175,6 +180,8 @@ type ActionEnvironmentDatasetPlanIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		DatasetPlans []*ActionEnvironmentDatasetPlanIndexOutput "json:\"dataset_plans\""
+		// Global output metadata
+		Meta *ActionEnvironmentDatasetPlanIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

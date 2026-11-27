@@ -191,6 +191,11 @@ type ActionOutageSecurityAdvisoryIndexOutput struct {
 	SecurityAdvisoryId int64                             "json:\"security_advisory_id\""
 }
 
+// ActionOutageSecurityAdvisoryIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionOutageSecurityAdvisoryIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionOutageSecurityAdvisoryIndexResponse struct {
 	Action *ActionOutageSecurityAdvisoryIndex "json:\"-\""
@@ -198,6 +203,8 @@ type ActionOutageSecurityAdvisoryIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		OutageSecurityAdvisories []*ActionOutageSecurityAdvisoryIndexOutput "json:\"outage_security_advisories\""
+		// Global output metadata
+		Meta *ActionOutageSecurityAdvisoryIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

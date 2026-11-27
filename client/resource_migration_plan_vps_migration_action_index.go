@@ -213,6 +213,11 @@ type ActionMigrationPlanVpsMigrationIndexOutput struct {
 	Vps               *ActionVpsShowOutput              "json:\"vps\""
 }
 
+// ActionMigrationPlanVpsMigrationIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionMigrationPlanVpsMigrationIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionMigrationPlanVpsMigrationIndexResponse struct {
 	Action *ActionMigrationPlanVpsMigrationIndex "json:\"-\""
@@ -220,6 +225,8 @@ type ActionMigrationPlanVpsMigrationIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		VpsMigrations []*ActionMigrationPlanVpsMigrationIndexOutput "json:\"vps_migrations\""
+		// Global output metadata
+		Meta *ActionMigrationPlanVpsMigrationIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

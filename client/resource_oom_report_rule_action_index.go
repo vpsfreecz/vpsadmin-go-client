@@ -181,6 +181,11 @@ type ActionOomReportRuleIndexOutput struct {
 	Vps           *ActionVpsShowOutput "json:\"vps\""
 }
 
+// ActionOomReportRuleIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionOomReportRuleIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionOomReportRuleIndexResponse struct {
 	Action *ActionOomReportRuleIndex "json:\"-\""
@@ -188,6 +193,8 @@ type ActionOomReportRuleIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		OomReportRules []*ActionOomReportRuleIndexOutput "json:\"oom_report_rules\""
+		// Global output metadata
+		Meta *ActionOomReportRuleIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

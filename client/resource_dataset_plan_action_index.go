@@ -163,6 +163,11 @@ type ActionDatasetPlanIndexOutput struct {
 	Label       string "json:\"label\""
 }
 
+// ActionDatasetPlanIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionDatasetPlanIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionDatasetPlanIndexResponse struct {
 	Action *ActionDatasetPlanIndex "json:\"-\""
@@ -170,6 +175,8 @@ type ActionDatasetPlanIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		DatasetPlans []*ActionDatasetPlanIndexOutput "json:\"dataset_plans\""
+		// Global output metadata
+		Meta *ActionDatasetPlanIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

@@ -237,6 +237,11 @@ type ActionVpsStatusIndexOutput struct {
 	UsedSwap     int64   "json:\"used_swap\""
 }
 
+// ActionVpsStatusIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionVpsStatusIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionVpsStatusIndexResponse struct {
 	Action *ActionVpsStatusIndex "json:\"-\""
@@ -244,6 +249,8 @@ type ActionVpsStatusIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		Statuses []*ActionVpsStatusIndexOutput "json:\"statuses\""
+		// Global output metadata
+		Meta *ActionVpsStatusIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

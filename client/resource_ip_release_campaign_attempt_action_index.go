@@ -174,6 +174,11 @@ type ActionIpReleaseCampaignAttemptIndexOutput struct {
 	TransactionChain  *ActionTransactionChainShowOutput "json:\"transaction_chain\""
 }
 
+// ActionIpReleaseCampaignAttemptIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionIpReleaseCampaignAttemptIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionIpReleaseCampaignAttemptIndexResponse struct {
 	Action *ActionIpReleaseCampaignAttemptIndex "json:\"-\""
@@ -181,6 +186,8 @@ type ActionIpReleaseCampaignAttemptIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		Attempts []*ActionIpReleaseCampaignAttemptIndexOutput "json:\"attempts\""
+		// Global output metadata
+		Meta *ActionIpReleaseCampaignAttemptIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

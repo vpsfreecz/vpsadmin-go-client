@@ -193,6 +193,11 @@ type ActionVpsUserDataIndexOutput struct {
 	User      *ActionUserShowOutput "json:\"user\""
 }
 
+// ActionVpsUserDataIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionVpsUserDataIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionVpsUserDataIndexResponse struct {
 	Action *ActionVpsUserDataIndex "json:\"-\""
@@ -200,6 +205,8 @@ type ActionVpsUserDataIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		VpsUserData []*ActionVpsUserDataIndexOutput "json:\"vps_user_data\""
+		// Global output metadata
+		Meta *ActionVpsUserDataIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

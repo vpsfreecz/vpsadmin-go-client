@@ -173,6 +173,11 @@ type ActionMailTemplateTranslationIndexOutput struct {
 	UpdatedAt  string                    "json:\"updated_at\""
 }
 
+// ActionMailTemplateTranslationIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionMailTemplateTranslationIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionMailTemplateTranslationIndexResponse struct {
 	Action *ActionMailTemplateTranslationIndex "json:\"-\""
@@ -180,6 +185,8 @@ type ActionMailTemplateTranslationIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		Translations []*ActionMailTemplateTranslationIndexOutput "json:\"translations\""
+		// Global output metadata
+		Meta *ActionMailTemplateTranslationIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

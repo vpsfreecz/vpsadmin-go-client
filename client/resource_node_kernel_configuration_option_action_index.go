@@ -216,6 +216,11 @@ type ActionNodeKernelConfigurationOptionIndexOutput struct {
 	Value               string "json:\"value\""
 }
 
+// ActionNodeKernelConfigurationOptionIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionNodeKernelConfigurationOptionIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionNodeKernelConfigurationOptionIndexResponse struct {
 	Action *ActionNodeKernelConfigurationOptionIndex "json:\"-\""
@@ -223,6 +228,8 @@ type ActionNodeKernelConfigurationOptionIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		NodeKernelConfigurationOptions []*ActionNodeKernelConfigurationOptionIndexOutput "json:\"node_kernel_configuration_options\""
+		// Global output metadata
+		Meta *ActionNodeKernelConfigurationOptionIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

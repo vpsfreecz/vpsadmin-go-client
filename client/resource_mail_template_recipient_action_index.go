@@ -165,6 +165,11 @@ type ActionMailTemplateRecipientIndexOutput struct {
 	MailRecipient *ActionMailRecipientShowOutput "json:\"mail_recipient\""
 }
 
+// ActionMailTemplateRecipientIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionMailTemplateRecipientIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionMailTemplateRecipientIndexResponse struct {
 	Action *ActionMailTemplateRecipientIndex "json:\"-\""
@@ -172,6 +177,8 @@ type ActionMailTemplateRecipientIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		Recipients []*ActionMailTemplateRecipientIndexOutput "json:\"recipients\""
+		// Global output metadata
+		Meta *ActionMailTemplateRecipientIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

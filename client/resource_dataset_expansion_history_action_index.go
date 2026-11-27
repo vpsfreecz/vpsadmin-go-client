@@ -169,6 +169,11 @@ type ActionDatasetExpansionHistoryIndexOutput struct {
 	OriginalRefquota int64                 "json:\"original_refquota\""
 }
 
+// ActionDatasetExpansionHistoryIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionDatasetExpansionHistoryIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionDatasetExpansionHistoryIndexResponse struct {
 	Action *ActionDatasetExpansionHistoryIndex "json:\"-\""
@@ -176,6 +181,8 @@ type ActionDatasetExpansionHistoryIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		Histories []*ActionDatasetExpansionHistoryIndexOutput "json:\"histories\""
+		// Global output metadata
+		Meta *ActionDatasetExpansionHistoryIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

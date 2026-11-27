@@ -167,6 +167,11 @@ type ActionOutageHandlerIndexOutput struct {
 	User     *ActionUserShowOutput "json:\"user\""
 }
 
+// ActionOutageHandlerIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionOutageHandlerIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionOutageHandlerIndexResponse struct {
 	Action *ActionOutageHandlerIndex "json:\"-\""
@@ -174,6 +179,8 @@ type ActionOutageHandlerIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		Handlers []*ActionOutageHandlerIndexOutput "json:\"handlers\""
+		// Global output metadata
+		Meta *ActionOutageHandlerIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

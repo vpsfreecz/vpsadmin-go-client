@@ -324,6 +324,18 @@ type ActionIncidentPolicyEvaluationIndexOutput struct {
 	WarningPeriodDays    int64  "json:\"warning_period_days\""
 }
 
+// ActionIncidentPolicyEvaluationIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionIncidentPolicyEvaluationIndexMetaGlobalOutput struct {
+	AsOf       string "json:\"as_of\""
+	From       string "json:\"from\""
+	Limit      int64  "json:\"limit\""
+	NextOffset int64  "json:\"next_offset\""
+	Offset     int64  "json:\"offset\""
+	ReadAt     string "json:\"read_at\""
+	To         string "json:\"to\""
+	TotalCount int64  "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionIncidentPolicyEvaluationIndexResponse struct {
 	Action *ActionIncidentPolicyEvaluationIndex "json:\"-\""
@@ -331,6 +343,8 @@ type ActionIncidentPolicyEvaluationIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		IncidentPolicyEvaluations []*ActionIncidentPolicyEvaluationIndexOutput "json:\"incident_policy_evaluations\""
+		// Global output metadata
+		Meta *ActionIncidentPolicyEvaluationIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

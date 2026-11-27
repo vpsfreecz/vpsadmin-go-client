@@ -231,6 +231,11 @@ type ActionNodeKernelHistoryGapIndexOutput struct {
 	To                     string                                  "json:\"to\""
 }
 
+// ActionNodeKernelHistoryGapIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionNodeKernelHistoryGapIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionNodeKernelHistoryGapIndexResponse struct {
 	Action *ActionNodeKernelHistoryGapIndex "json:\"-\""
@@ -238,6 +243,8 @@ type ActionNodeKernelHistoryGapIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		NodeKernelHistoryGaps []*ActionNodeKernelHistoryGapIndexOutput "json:\"node_kernel_history_gaps\""
+		// Global output metadata
+		Meta *ActionNodeKernelHistoryGapIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

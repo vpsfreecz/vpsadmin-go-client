@@ -245,6 +245,11 @@ type ActionExportOutageIndexOutput struct {
 	User        *ActionUserShowOutput        "json:\"user\""
 }
 
+// ActionExportOutageIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionExportOutageIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionExportOutageIndexResponse struct {
 	Action *ActionExportOutageIndex "json:\"-\""
@@ -252,6 +257,8 @@ type ActionExportOutageIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		ExportOutages []*ActionExportOutageIndexOutput "json:\"export_outages\""
+		// Global output metadata
+		Meta *ActionExportOutageIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

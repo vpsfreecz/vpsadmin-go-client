@@ -231,6 +231,11 @@ type ActionIpReleaseCampaignCandidatesOutput struct {
 	User    *ActionUserShowOutput    "json:\"user\""
 }
 
+// ActionIpReleaseCampaignCandidatesMetaGlobalOutput is a type for global output metadata parameters
+type ActionIpReleaseCampaignCandidatesMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionIpReleaseCampaignCandidatesResponse struct {
 	Action *ActionIpReleaseCampaignCandidates "json:\"-\""
@@ -238,6 +243,8 @@ type ActionIpReleaseCampaignCandidatesResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		IpReleaseCampaigns []*ActionIpReleaseCampaignCandidatesOutput "json:\"ip_release_campaigns\""
+		// Global output metadata
+		Meta *ActionIpReleaseCampaignCandidatesMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

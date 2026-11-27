@@ -192,6 +192,11 @@ type ActionWebuiUserSettingIndexOutput struct {
 	User      *ActionUserShowOutput "json:\"user\""
 }
 
+// ActionWebuiUserSettingIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionWebuiUserSettingIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionWebuiUserSettingIndexResponse struct {
 	Action *ActionWebuiUserSettingIndex "json:\"-\""
@@ -199,6 +204,8 @@ type ActionWebuiUserSettingIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		WebuiUserSettings []*ActionWebuiUserSettingIndexOutput "json:\"webui_user_settings\""
+		// Global output metadata
+		Meta *ActionWebuiUserSettingIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

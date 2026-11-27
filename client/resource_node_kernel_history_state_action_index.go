@@ -219,6 +219,11 @@ type ActionNodeKernelHistoryStateIndexOutput struct {
 	ThroughStatusId int64                 "json:\"through_status_id\""
 }
 
+// ActionNodeKernelHistoryStateIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionNodeKernelHistoryStateIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionNodeKernelHistoryStateIndexResponse struct {
 	Action *ActionNodeKernelHistoryStateIndex "json:\"-\""
@@ -226,6 +231,8 @@ type ActionNodeKernelHistoryStateIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		NodeKernelHistoryStates []*ActionNodeKernelHistoryStateIndexOutput "json:\"node_kernel_history_states\""
+		// Global output metadata
+		Meta *ActionNodeKernelHistoryStateIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

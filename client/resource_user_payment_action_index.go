@@ -220,6 +220,11 @@ type ActionUserPaymentIndexOutput struct {
 	User            *ActionUserShowOutput            "json:\"user\""
 }
 
+// ActionUserPaymentIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionUserPaymentIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionUserPaymentIndexResponse struct {
 	Action *ActionUserPaymentIndex "json:\"-\""
@@ -227,6 +232,8 @@ type ActionUserPaymentIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		UserPayments []*ActionUserPaymentIndexOutput "json:\"user_payments\""
+		// Global output metadata
+		Meta *ActionUserPaymentIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

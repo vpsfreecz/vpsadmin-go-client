@@ -163,6 +163,11 @@ type ActionOsFamilyIndexOutput struct {
 	Label       string "json:\"label\""
 }
 
+// ActionOsFamilyIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionOsFamilyIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionOsFamilyIndexResponse struct {
 	Action *ActionOsFamilyIndex "json:\"-\""
@@ -170,6 +175,8 @@ type ActionOsFamilyIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		OsFamilies []*ActionOsFamilyIndexOutput "json:\"os_families\""
+		// Global output metadata
+		Meta *ActionOsFamilyIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

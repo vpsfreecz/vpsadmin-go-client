@@ -183,6 +183,11 @@ type ActionDnssecRecordIndexOutput struct {
 	UpdatedAt       string                   "json:\"updated_at\""
 }
 
+// ActionDnssecRecordIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionDnssecRecordIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionDnssecRecordIndexResponse struct {
 	Action *ActionDnssecRecordIndex "json:\"-\""
@@ -190,6 +195,8 @@ type ActionDnssecRecordIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		DnssecRecords []*ActionDnssecRecordIndexOutput "json:\"dnssec_records\""
+		// Global output metadata
+		Meta *ActionDnssecRecordIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

@@ -270,6 +270,11 @@ type ActionNodeSoftwareChangeIndexOutput struct {
 	SourceRevision       string                              "json:\"source_revision\""
 }
 
+// ActionNodeSoftwareChangeIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionNodeSoftwareChangeIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionNodeSoftwareChangeIndexResponse struct {
 	Action *ActionNodeSoftwareChangeIndex "json:\"-\""
@@ -277,6 +282,8 @@ type ActionNodeSoftwareChangeIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		NodeSoftwareChanges []*ActionNodeSoftwareChangeIndexOutput "json:\"node_software_changes\""
+		// Global output metadata
+		Meta *ActionNodeSoftwareChangeIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

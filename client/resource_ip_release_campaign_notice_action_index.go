@@ -172,6 +172,11 @@ type ActionIpReleaseCampaignNoticeIndexOutput struct {
 	UserLogin      string                   "json:\"user_login\""
 }
 
+// ActionIpReleaseCampaignNoticeIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionIpReleaseCampaignNoticeIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionIpReleaseCampaignNoticeIndexResponse struct {
 	Action *ActionIpReleaseCampaignNoticeIndex "json:\"-\""
@@ -179,6 +184,8 @@ type ActionIpReleaseCampaignNoticeIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		Notices []*ActionIpReleaseCampaignNoticeIndexOutput "json:\"notices\""
+		// Global output metadata
+		Meta *ActionIpReleaseCampaignNoticeIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

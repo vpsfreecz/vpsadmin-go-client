@@ -167,6 +167,11 @@ type ActionMailTemplateIndexOutput struct {
 	UserVisibility string "json:\"user_visibility\""
 }
 
+// ActionMailTemplateIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionMailTemplateIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionMailTemplateIndexResponse struct {
 	Action *ActionMailTemplateIndex "json:\"-\""
@@ -174,6 +179,8 @@ type ActionMailTemplateIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		MailTemplates []*ActionMailTemplateIndexOutput "json:\"mail_templates\""
+		// Global output metadata
+		Meta *ActionMailTemplateIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

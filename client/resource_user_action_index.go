@@ -480,6 +480,11 @@ type ActionUserIndexOutput struct {
 	TimeZone                   string                    "json:\"time_zone\""
 }
 
+// ActionUserIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionUserIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionUserIndexResponse struct {
 	Action *ActionUserIndex "json:\"-\""
@@ -487,6 +492,8 @@ type ActionUserIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		Users []*ActionUserIndexOutput "json:\"users\""
+		// Global output metadata
+		Meta *ActionUserIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

@@ -198,6 +198,11 @@ type ActionSecurityAdvisoryUpdateIndexOutput struct {
 	UpdatedAt        string                            "json:\"updated_at\""
 }
 
+// ActionSecurityAdvisoryUpdateIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionSecurityAdvisoryUpdateIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionSecurityAdvisoryUpdateIndexResponse struct {
 	Action *ActionSecurityAdvisoryUpdateIndex "json:\"-\""
@@ -205,6 +210,8 @@ type ActionSecurityAdvisoryUpdateIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		SecurityAdvisoryUpdates []*ActionSecurityAdvisoryUpdateIndexOutput "json:\"security_advisory_updates\""
+		// Global output metadata
+		Meta *ActionSecurityAdvisoryUpdateIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

@@ -302,6 +302,11 @@ type ActionNodeKernelEventIndexOutput struct {
 	SourceStatusId        int64                               "json:\"source_status_id\""
 }
 
+// ActionNodeKernelEventIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionNodeKernelEventIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionNodeKernelEventIndexResponse struct {
 	Action *ActionNodeKernelEventIndex "json:\"-\""
@@ -309,6 +314,8 @@ type ActionNodeKernelEventIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		NodeKernelEvents []*ActionNodeKernelEventIndexOutput "json:\"node_kernel_events\""
+		// Global output metadata
+		Meta *ActionNodeKernelEventIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

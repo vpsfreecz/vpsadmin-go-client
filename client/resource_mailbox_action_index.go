@@ -168,6 +168,11 @@ type ActionMailboxIndexOutput struct {
 	User      string "json:\"user\""
 }
 
+// ActionMailboxIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionMailboxIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionMailboxIndexResponse struct {
 	Action *ActionMailboxIndex "json:\"-\""
@@ -175,6 +180,8 @@ type ActionMailboxIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		Mailboxes []*ActionMailboxIndexOutput "json:\"mailboxes\""
+		// Global output metadata
+		Meta *ActionMailboxIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

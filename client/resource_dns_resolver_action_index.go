@@ -178,6 +178,11 @@ type ActionDnsResolverIndexOutput struct {
 	Location    *ActionLocationShowOutput "json:\"location\""
 }
 
+// ActionDnsResolverIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionDnsResolverIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionDnsResolverIndexResponse struct {
 	Action *ActionDnsResolverIndex "json:\"-\""
@@ -185,6 +190,8 @@ type ActionDnsResolverIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		DnsResolvers []*ActionDnsResolverIndexOutput "json:\"dns_resolvers\""
+		// Global output metadata
+		Meta *ActionDnsResolverIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

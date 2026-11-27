@@ -406,6 +406,12 @@ then the API response's `Status`, `Message` and `Errors`; read the returned
 payload from its `Response` namespace. Encode variable URL path segments
 appropriately.
 
+## Custom output fields
+
+The generator also omits `Custom` output fields. Generated responses do not
+retain a raw copy of omitted fields. To read those fields, use
+`Client.DoBodyRequest` with a suitable response type, or another client.
+
 ## Development and regeneration
 
 For vpsAdmin API and generator changes, follow the
@@ -414,7 +420,7 @@ for the required client checks and completion records. Synchronizing generated
 source does not by itself require a release.
 
 This development snapshot uses a source-fixture API 7.0 export from vpsAdmin
-commit `5725a0996fb60767511bfc86482acefdec9eb9d9`, with all six bundled plugins and
+commit `dcdc325d1b6b11aa2f3b90eee6fbc2866bf147b9`, with all six bundled plugins and
 English metadata. The source fixture does not establish which API version or
 permissions a deployed server provides. Read [CHANGELOG.md](CHANGELOG.md) before
 upgrading.
@@ -472,10 +478,10 @@ Prepare the input from this repository's root:
 ```
 
 Use a separate HaveAPI checkout at commit
-`1ef9b204ba45bb261d3334be5c555cc1856b713b` (generator 0.32.2). Restore
+`3e16fdb3166ebf2b95c4a4acd91fa7752e874c5d` (generator 0.32.2). Restore
 `schema/generator.Gemfile.lock` as that checkout's `clients/go/Gemfile.lock` and
 prepare its component bundle as described in the [Go generator
-guide](https://github.com/vpsfreecz/haveapi/blob/1ef9b204ba45bb261d3334be5c555cc1856b713b/clients/go/README.md).
+guide](https://github.com/vpsfreecz/haveapi/blob/3e16fdb3166ebf2b95c4a4acd91fa7752e874c5d/clients/go/README.md).
 From the prepared HaveAPI environment, with `GO_CLIENT` pointing to this
 repository and `FRESH_OUTPUT` to a fresh output directory, run:
 

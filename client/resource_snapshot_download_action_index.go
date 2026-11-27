@@ -197,6 +197,11 @@ type ActionSnapshotDownloadIndexOutput struct {
 	User           *ActionUserShowOutput            "json:\"user\""
 }
 
+// ActionSnapshotDownloadIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionSnapshotDownloadIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionSnapshotDownloadIndexResponse struct {
 	Action *ActionSnapshotDownloadIndex "json:\"-\""
@@ -204,6 +209,8 @@ type ActionSnapshotDownloadIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		SnapshotDownloads []*ActionSnapshotDownloadIndexOutput "json:\"snapshot_downloads\""
+		// Global output metadata
+		Meta *ActionSnapshotDownloadIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

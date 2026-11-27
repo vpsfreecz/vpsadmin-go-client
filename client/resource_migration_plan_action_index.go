@@ -195,6 +195,11 @@ type ActionMigrationPlanIndexOutput struct {
 	User        *ActionUserShowOutput "json:\"user\""
 }
 
+// ActionMigrationPlanIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionMigrationPlanIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionMigrationPlanIndexResponse struct {
 	Action *ActionMigrationPlanIndex "json:\"-\""
@@ -202,6 +207,8 @@ type ActionMigrationPlanIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		MigrationPlans []*ActionMigrationPlanIndexOutput "json:\"migration_plans\""
+		// Global output metadata
+		Meta *ActionMigrationPlanIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

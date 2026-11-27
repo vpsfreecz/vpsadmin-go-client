@@ -218,6 +218,11 @@ type ActionHelpBoxIndexOutput struct {
 	Page     string                    "json:\"page\""
 }
 
+// ActionHelpBoxIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionHelpBoxIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionHelpBoxIndexResponse struct {
 	Action *ActionHelpBoxIndex "json:\"-\""
@@ -225,6 +230,8 @@ type ActionHelpBoxIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		HelpBoxes []*ActionHelpBoxIndexOutput "json:\"help_boxes\""
+		// Global output metadata
+		Meta *ActionHelpBoxIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

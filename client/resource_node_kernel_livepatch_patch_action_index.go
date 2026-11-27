@@ -273,6 +273,11 @@ type ActionNodeKernelLivepatchPatchIndexOutput struct {
 	Version             string                               "json:\"version\""
 }
 
+// ActionNodeKernelLivepatchPatchIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionNodeKernelLivepatchPatchIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionNodeKernelLivepatchPatchIndexResponse struct {
 	Action *ActionNodeKernelLivepatchPatchIndex "json:\"-\""
@@ -280,6 +285,8 @@ type ActionNodeKernelLivepatchPatchIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		NodeKernelLivepatchPatches []*ActionNodeKernelLivepatchPatchIndexOutput "json:\"node_kernel_livepatch_patches\""
+		// Global output metadata
+		Meta *ActionNodeKernelLivepatchPatchIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

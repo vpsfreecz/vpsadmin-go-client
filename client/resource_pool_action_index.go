@@ -490,6 +490,11 @@ type ActionPoolIndexOutput struct {
 	UsedSpace             int64                 "json:\"used_space\""
 }
 
+// ActionPoolIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionPoolIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionPoolIndexResponse struct {
 	Action *ActionPoolIndex "json:\"-\""
@@ -497,6 +502,8 @@ type ActionPoolIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		Pools []*ActionPoolIndexOutput "json:\"pools\""
+		// Global output metadata
+		Meta *ActionPoolIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

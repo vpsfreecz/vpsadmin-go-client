@@ -183,6 +183,11 @@ type ActionUserEnvironmentConfigIndexOutput struct {
 	VpsLifetime   int64                        "json:\"vps_lifetime\""
 }
 
+// ActionUserEnvironmentConfigIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionUserEnvironmentConfigIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionUserEnvironmentConfigIndexResponse struct {
 	Action *ActionUserEnvironmentConfigIndex "json:\"-\""
@@ -190,6 +195,8 @@ type ActionUserEnvironmentConfigIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		EnvironmentConfigs []*ActionUserEnvironmentConfigIndexOutput "json:\"environment_configs\""
+		// Global output metadata
+		Meta *ActionUserEnvironmentConfigIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

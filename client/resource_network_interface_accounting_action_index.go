@@ -314,6 +314,11 @@ type ActionNetworkInterfaceAccountingIndexOutput struct {
 	Year             int64                             "json:\"year\""
 }
 
+// ActionNetworkInterfaceAccountingIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionNetworkInterfaceAccountingIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionNetworkInterfaceAccountingIndexResponse struct {
 	Action *ActionNetworkInterfaceAccountingIndex "json:\"-\""
@@ -321,6 +326,8 @@ type ActionNetworkInterfaceAccountingIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		NetworkInterfaceAccountings []*ActionNetworkInterfaceAccountingIndexOutput "json:\"network_interface_accountings\""
+		// Global output metadata
+		Meta *ActionNetworkInterfaceAccountingIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

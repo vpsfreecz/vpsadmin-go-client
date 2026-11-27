@@ -172,6 +172,11 @@ type ActionDatasetExpansionIndexOutput struct {
 	Vps                    *ActionVpsShowOutput     "json:\"vps\""
 }
 
+// ActionDatasetExpansionIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionDatasetExpansionIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionDatasetExpansionIndexResponse struct {
 	Action *ActionDatasetExpansionIndex "json:\"-\""
@@ -179,6 +184,8 @@ type ActionDatasetExpansionIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		DatasetExpansions []*ActionDatasetExpansionIndexOutput "json:\"dataset_expansions\""
+		// Global output metadata
+		Meta *ActionDatasetExpansionIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

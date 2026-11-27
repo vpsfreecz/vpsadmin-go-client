@@ -249,6 +249,11 @@ type ActionNodeSoftwareDeploymentIndexOutput struct {
 	SourceRevision     string                              "json:\"source_revision\""
 }
 
+// ActionNodeSoftwareDeploymentIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionNodeSoftwareDeploymentIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionNodeSoftwareDeploymentIndexResponse struct {
 	Action *ActionNodeSoftwareDeploymentIndex "json:\"-\""
@@ -256,6 +261,8 @@ type ActionNodeSoftwareDeploymentIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		NodeSoftwareDeployments []*ActionNodeSoftwareDeploymentIndexOutput "json:\"node_software_deployments\""
+		// Global output metadata
+		Meta *ActionNodeSoftwareDeploymentIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

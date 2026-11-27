@@ -185,6 +185,11 @@ type ActionIpReleaseRequestIndexOutput struct {
 	UserLogin         string                             "json:\"user_login\""
 }
 
+// ActionIpReleaseRequestIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionIpReleaseRequestIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionIpReleaseRequestIndexResponse struct {
 	Action *ActionIpReleaseRequestIndex "json:\"-\""
@@ -192,6 +197,8 @@ type ActionIpReleaseRequestIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		IpReleaseRequests []*ActionIpReleaseRequestIndexOutput "json:\"ip_release_requests\""
+		// Global output metadata
+		Meta *ActionIpReleaseRequestIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

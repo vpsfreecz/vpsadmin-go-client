@@ -167,6 +167,11 @@ type ActionVpsMaintenanceWindowIndexOutput struct {
 	Weekday  int64 "json:\"weekday\""
 }
 
+// ActionVpsMaintenanceWindowIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionVpsMaintenanceWindowIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionVpsMaintenanceWindowIndexResponse struct {
 	Action *ActionVpsMaintenanceWindowIndex "json:\"-\""
@@ -174,6 +179,8 @@ type ActionVpsMaintenanceWindowIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		MaintenanceWindows []*ActionVpsMaintenanceWindowIndexOutput "json:\"maintenance_windows\""
+		// Global output metadata
+		Meta *ActionVpsMaintenanceWindowIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

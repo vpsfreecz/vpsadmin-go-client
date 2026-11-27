@@ -193,6 +193,11 @@ type ActionLocationNetworkIndexOutput struct {
 	Userpick bool                      "json:\"userpick\""
 }
 
+// ActionLocationNetworkIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionLocationNetworkIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionLocationNetworkIndexResponse struct {
 	Action *ActionLocationNetworkIndex "json:\"-\""
@@ -200,6 +205,8 @@ type ActionLocationNetworkIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		LocationNetworks []*ActionLocationNetworkIndexOutput "json:\"location_networks\""
+		// Global output metadata
+		Meta *ActionLocationNetworkIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

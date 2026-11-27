@@ -177,6 +177,11 @@ type ActionOomReportTaskIndexOutput struct {
 	VpsUid        int64  "json:\"vps_uid\""
 }
 
+// ActionOomReportTaskIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionOomReportTaskIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionOomReportTaskIndexResponse struct {
 	Action *ActionOomReportTaskIndex "json:\"-\""
@@ -184,6 +189,8 @@ type ActionOomReportTaskIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		Tasks []*ActionOomReportTaskIndexOutput "json:\"tasks\""
+		// Global output metadata
+		Meta *ActionOomReportTaskIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

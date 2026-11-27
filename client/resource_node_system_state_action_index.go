@@ -234,6 +234,11 @@ type ActionNodeSystemStateIndexOutput struct {
 	TotalSwap       int64                 "json:\"total_swap\""
 }
 
+// ActionNodeSystemStateIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionNodeSystemStateIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionNodeSystemStateIndexResponse struct {
 	Action *ActionNodeSystemStateIndex "json:\"-\""
@@ -241,6 +246,8 @@ type ActionNodeSystemStateIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		NodeSystemStates []*ActionNodeSystemStateIndexOutput "json:\"node_system_states\""
+		// Global output metadata
+		Meta *ActionNodeSystemStateIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

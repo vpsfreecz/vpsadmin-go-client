@@ -191,6 +191,11 @@ type ActionUserOutageIndexOutput struct {
 	VpsCount    int64                   "json:\"vps_count\""
 }
 
+// ActionUserOutageIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionUserOutageIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionUserOutageIndexResponse struct {
 	Action *ActionUserOutageIndex "json:\"-\""
@@ -198,6 +203,8 @@ type ActionUserOutageIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		UserOutages []*ActionUserOutageIndexOutput "json:\"user_outages\""
+		// Global output metadata
+		Meta *ActionUserOutageIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

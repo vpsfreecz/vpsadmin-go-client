@@ -171,6 +171,11 @@ type ActionDatasetSnapshotIndexOutput struct {
 	Name      string                    "json:\"name\""
 }
 
+// ActionDatasetSnapshotIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionDatasetSnapshotIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionDatasetSnapshotIndexResponse struct {
 	Action *ActionDatasetSnapshotIndex "json:\"-\""
@@ -178,6 +183,8 @@ type ActionDatasetSnapshotIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		Snapshots []*ActionDatasetSnapshotIndexOutput "json:\"snapshots\""
+		// Global output metadata
+		Meta *ActionDatasetSnapshotIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

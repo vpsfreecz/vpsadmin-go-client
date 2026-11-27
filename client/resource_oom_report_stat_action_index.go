@@ -166,6 +166,11 @@ type ActionOomReportStatIndexOutput struct {
 	Value     int64  "json:\"value\""
 }
 
+// ActionOomReportStatIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionOomReportStatIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionOomReportStatIndexResponse struct {
 	Action *ActionOomReportStatIndex "json:\"-\""
@@ -173,6 +178,8 @@ type ActionOomReportStatIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		Stats []*ActionOomReportStatIndexOutput "json:\"stats\""
+		// Global output metadata
+		Meta *ActionOomReportStatIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

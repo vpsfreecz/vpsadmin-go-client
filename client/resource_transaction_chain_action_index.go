@@ -247,6 +247,11 @@ type ActionTransactionChainIndexOutput struct {
 	UserSession *ActionUserSessionShowOutput "json:\"user_session\""
 }
 
+// ActionTransactionChainIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionTransactionChainIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionTransactionChainIndexResponse struct {
 	Action *ActionTransactionChainIndex "json:\"-\""
@@ -254,6 +259,8 @@ type ActionTransactionChainIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		TransactionChains []*ActionTransactionChainIndexOutput "json:\"transaction_chains\""
+		// Global output metadata
+		Meta *ActionTransactionChainIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

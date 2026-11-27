@@ -273,6 +273,11 @@ type ActionLocationIndexOutput struct {
 	RemoteConsoleServer   string                       "json:\"remote_console_server\""
 }
 
+// ActionLocationIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionLocationIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionLocationIndexResponse struct {
 	Action *ActionLocationIndex "json:\"-\""
@@ -280,6 +285,8 @@ type ActionLocationIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		Locations []*ActionLocationIndexOutput "json:\"locations\""
+		// Global output metadata
+		Meta *ActionLocationIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

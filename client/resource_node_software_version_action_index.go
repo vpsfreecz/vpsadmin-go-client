@@ -342,6 +342,11 @@ type ActionNodeSoftwareVersionIndexOutput struct {
 	VersionSource      string                              "json:\"version_source\""
 }
 
+// ActionNodeSoftwareVersionIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionNodeSoftwareVersionIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionNodeSoftwareVersionIndexResponse struct {
 	Action *ActionNodeSoftwareVersionIndex "json:\"-\""
@@ -349,6 +354,8 @@ type ActionNodeSoftwareVersionIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		NodeSoftwareVersions []*ActionNodeSoftwareVersionIndexOutput "json:\"node_software_versions\""
+		// Global output metadata
+		Meta *ActionNodeSoftwareVersionIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

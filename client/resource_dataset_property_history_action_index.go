@@ -206,6 +206,11 @@ type ActionDatasetPropertyHistoryIndexOutput struct {
 	Value     int64  "json:\"value\""
 }
 
+// ActionDatasetPropertyHistoryIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionDatasetPropertyHistoryIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionDatasetPropertyHistoryIndexResponse struct {
 	Action *ActionDatasetPropertyHistoryIndex "json:\"-\""
@@ -213,6 +218,8 @@ type ActionDatasetPropertyHistoryIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		PropertyHistories []*ActionDatasetPropertyHistoryIndexOutput "json:\"property_histories\""
+		// Global output metadata
+		Meta *ActionDatasetPropertyHistoryIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

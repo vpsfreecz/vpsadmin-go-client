@@ -191,6 +191,11 @@ type ActionSecurityAdvisoryCveIndexOutput struct {
 	Url                string                            "json:\"url\""
 }
 
+// ActionSecurityAdvisoryCveIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionSecurityAdvisoryCveIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionSecurityAdvisoryCveIndexResponse struct {
 	Action *ActionSecurityAdvisoryCveIndex "json:\"-\""
@@ -198,6 +203,8 @@ type ActionSecurityAdvisoryCveIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		SecurityAdvisoryCves []*ActionSecurityAdvisoryCveIndexOutput "json:\"security_advisory_cves\""
+		// Global output metadata
+		Meta *ActionSecurityAdvisoryCveIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

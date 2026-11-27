@@ -169,6 +169,11 @@ type ActionMailboxHandlerIndexOutput struct {
 	UpdatedAt string "json:\"updated_at\""
 }
 
+// ActionMailboxHandlerIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionMailboxHandlerIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionMailboxHandlerIndexResponse struct {
 	Action *ActionMailboxHandlerIndex "json:\"-\""
@@ -176,6 +181,8 @@ type ActionMailboxHandlerIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		Handlers []*ActionMailboxHandlerIndexOutput "json:\"handlers\""
+		// Global output metadata
+		Meta *ActionMailboxHandlerIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

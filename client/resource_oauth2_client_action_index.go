@@ -174,6 +174,11 @@ type ActionOauth2ClientIndexOutput struct {
 	UpdatedAt                            string "json:\"updated_at\""
 }
 
+// ActionOauth2ClientIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionOauth2ClientIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionOauth2ClientIndexResponse struct {
 	Action *ActionOauth2ClientIndex "json:\"-\""
@@ -181,6 +186,8 @@ type ActionOauth2ClientIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		Oauth2Clients []*ActionOauth2ClientIndexOutput "json:\"oauth2_clients\""
+		// Global output metadata
+		Meta *ActionOauth2ClientIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

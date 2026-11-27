@@ -168,6 +168,11 @@ type ActionUserNamespaceMapEntryIndexOutput struct {
 	VpsId int64  "json:\"vps_id\""
 }
 
+// ActionUserNamespaceMapEntryIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionUserNamespaceMapEntryIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionUserNamespaceMapEntryIndexResponse struct {
 	Action *ActionUserNamespaceMapEntryIndex "json:\"-\""
@@ -175,6 +180,8 @@ type ActionUserNamespaceMapEntryIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		Entries []*ActionUserNamespaceMapEntryIndexOutput "json:\"entries\""
+		// Global output metadata
+		Meta *ActionUserNamespaceMapEntryIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

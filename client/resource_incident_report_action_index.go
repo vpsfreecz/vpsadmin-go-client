@@ -304,6 +304,11 @@ type ActionIncidentReportIndexOutput struct {
 	VpsAction               string                               "json:\"vps_action\""
 }
 
+// ActionIncidentReportIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionIncidentReportIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionIncidentReportIndexResponse struct {
 	Action *ActionIncidentReportIndex "json:\"-\""
@@ -311,6 +316,8 @@ type ActionIncidentReportIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		IncidentReports []*ActionIncidentReportIndexOutput "json:\"incident_reports\""
+		// Global output metadata
+		Meta *ActionIncidentReportIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

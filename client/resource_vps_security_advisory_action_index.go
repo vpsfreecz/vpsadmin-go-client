@@ -248,6 +248,11 @@ type ActionVpsSecurityAdvisoryIndexOutput struct {
 	VulnerableUntil  string                            "json:\"vulnerable_until\""
 }
 
+// ActionVpsSecurityAdvisoryIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionVpsSecurityAdvisoryIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionVpsSecurityAdvisoryIndexResponse struct {
 	Action *ActionVpsSecurityAdvisoryIndex "json:\"-\""
@@ -255,6 +260,8 @@ type ActionVpsSecurityAdvisoryIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		VpsSecurityAdvisories []*ActionVpsSecurityAdvisoryIndexOutput "json:\"vps_security_advisories\""
+		// Global output metadata
+		Meta *ActionVpsSecurityAdvisoryIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace

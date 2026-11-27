@@ -279,6 +279,11 @@ type ActionNodeEbpfProgramIndexOutput struct {
 	VerifiedAt         string                              "json:\"verified_at\""
 }
 
+// ActionNodeEbpfProgramIndexMetaGlobalOutput is a type for global output metadata parameters
+type ActionNodeEbpfProgramIndexMetaGlobalOutput struct {
+	TotalCount int64 "json:\"total_count\""
+}
+
 // Type for action response, including envelope
 type ActionNodeEbpfProgramIndexResponse struct {
 	Action *ActionNodeEbpfProgramIndex "json:\"-\""
@@ -286,6 +291,8 @@ type ActionNodeEbpfProgramIndexResponse struct {
 	// Action output encapsulated within a namespace
 	Response *struct {
 		NodeEbpfPrograms []*ActionNodeEbpfProgramIndexOutput "json:\"node_ebpf_programs\""
+		// Global output metadata
+		Meta *ActionNodeEbpfProgramIndexMetaGlobalOutput "json:\"_meta\""
 	}
 
 	// Action output without the namespace
